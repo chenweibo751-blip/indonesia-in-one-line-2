@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Indonesia in One Line — make.fun bounty entry.
+
+Writes a single line promoting Indonesia to the world to
+/output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+"""
+
+import os
+import sys
+
+SENTENCE = (
+    "From Bromo's smoking crater at dawn to Bali's turquoise surf by noon, "
+    "Indonesia serves up jungle temples, fiery rendang and the warmest "
+    "smiles on earth \u2014 17,000 islands, one unforgettable trip. "
+    "Book your ticket."
+)
+
+MIN_CHARS = 1
+MAX_CHARS = 280
+
+
+def main() -> int:
+    length = len(SENTENCE)
+    if length < MIN_CHARS or length > MAX_CHARS:
+        print(
+            f"error: sentence is {length} chars, outside the gate "
+            f"{MIN_CHARS}-{MAX_CHARS}",
+            file=sys.stderr,
+        )
+        return 1
+
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(SENTENCE)
+    os.chmod(path, 0o644)
+    print(f"wrote {length} chars to {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
